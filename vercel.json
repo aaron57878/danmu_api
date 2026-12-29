@@ -1,32 +1,19 @@
 {
-  "version": 2,
   "regions": [
     "sin1"
   ],
   "functions": {
-    "danmu_api/worker.js": {
+    "api/index.js": {
       "regions": [
         "sin1"
       ],
       "maxDuration": 300
     }
   },
-  "routes": [
+  "rewrites": [
     {
-      "src": "/",
-      "dest": "/danmu_api/worker.js"
-    },
-    {
-      "src": "/api/(.*)",
-      "dest": "/danmu_api/worker.js"
-    },
-    {
-      "src": "/([^/]+)/api/(.*)",
-      "dest": "/danmu_api/worker.js"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/danmu_api/worker.js"
+      "source": "/(.*)",
+      "destination": "/api/index.js?__path=$1"
     }
   ]
 }
