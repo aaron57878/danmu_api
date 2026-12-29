@@ -1,12 +1,16 @@
 {
   "version": 2,
-  "regions": ["sin1"],
-  "builds": [
-    {
-      "src": "danmu_api/worker.js",
-      "use": "@vercel/node"
-    }
+  "regions": [
+    "sin1"
   ],
+  "functions": {
+    "danmu_api/worker.js": {
+      "regions": [
+        "sin1"
+      ],
+      "maxDuration": 300
+    }
+  },
   "routes": [
     {
       "src": "/",
